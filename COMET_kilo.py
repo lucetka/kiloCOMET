@@ -491,7 +491,7 @@ def search_semantic_scholar(query: str, limit: int = 6, pub_types: str | None = 
                 "types": ptypes,
                 "authors": authors,
                 "venue": p.get("venue", ""),
-                "doi": ("https://doi.org" + doi) if doi else "",
+                "doi": ("https://doi.org/" + doi) if doi else "",
                 "abstract": (p.get("abstract") or "")[:400],
             })
         return out
@@ -878,7 +878,7 @@ with tab_demo:
     st.info(
         "**Demo Mode:** Runs the full (slightly modified) 4-step pipeline automatically on a small sample using strictly free tier services "
         "**Kilo Gateway** (free, no API key), **Semantic Scholar** (neural academic search), **DuckDuckGo** (live web search), "
-        "and **OpenAlex** (boolean novelty check)—producing the final color-coded Excel workbook in ~45 seconds to a few minutes depending on traffic."
+        "and **OpenAlex** (boolean novelty check)—producing the final color-coded Excel workbook in ~45 seconds to a few minutes depending on traffic. "
         "The real (non-demo) pipeline gives better results becuase the AI parts can be performed in enterprise Copilot with much better models and on datasets with hundreds of papers at once. "
         "***Unlike the 'real' pipeline, this demo mode does not return author emails.***"
     )
@@ -954,7 +954,9 @@ with tab_demo:
             demo_journal_ctx = st.text_input("Target journal / scope (optional)", placeholder="e.g., Journal of Cell Biology", key="demo_j_ctx")
         with dc5:
             demo_geo_ctx = st.text_input("Author / geographic preference (optional)", placeholder="e.g., Include European group leaders", key="demo_geo_ctx")
-
+        
+        st.warning("NOTE THAT AS THE APP USES FREE TIER SERVICES PROVIDED ON THE BASIS OF AVAILABILITY, THE RUN MAY FAIL IF THERE IS TOO MUCH TRAFFIC.")
+        
         if st.button("🚀 Run Full 4-Step Pipeline Automatically", type="primary", key="run_auto_demo"):
             if chosen_cluster != "All (first N rows)" and pt_demo_col in demo_df_full.columns:
                 sub_demo = demo_df_full[demo_df_full["primary_topic"] == chosen_cluster].head(sample_n).copy()
