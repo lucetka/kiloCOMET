@@ -928,6 +928,7 @@ with tab_demo:
 
     if demo_df_full is not None:
         with st.expander("👀 Preview Loaded Dataset", expanded=False):
+            st.caption("Showing only key columns for readability — full dataset columns including **Abstract** and **keywords** are passed to the pipeline.")
             preview_cols = [c for c in ["DOI", "Title", "PublicationYear", "JournalOrVenue", "PrimaryTopic", "Country"] if c in demo_df_full.columns]
             st.dataframe(demo_df_full[preview_cols or demo_df_full.columns], use_container_width=True, hide_index=True, height=220)
 
